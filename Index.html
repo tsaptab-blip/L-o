@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L-o — présence et réconfort</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fond: #f7f4ef;
+      --boite: #ffffff;
+      --texte: #2f302d;
+      --accent: #7b9a7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    main {
+      width: min(620px, 100%);
+      background: var(--boite);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(40, 40, 30, 0.10);
+    }
+
+    h1 { margin-top: 0; }
+    .phrase {
+      min-height: 85px;
+      font-size: 1.08rem;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-top: 10px;
+      background: var(--accent);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--texte);
+      border: 1px solid #aaa;
+    }
+
+    .aide {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tu n’es pas seul 🌿</h1>
+
+    <p id="phrase" class="phrase">
+      Prends une minute pour toi. Pose les épaules, relâche les mâchoires
+      et respire doucement.
+    </p>
+
+    <button type="button" onclick="nouvellePhrase()">
+      Une autre phrase
+    </button>
+
+    <button type="button" class="secondary" onclick="respirer()">
+      Exercice de respiration
+    </button>
+
+    <button type="button" class="secondary" onclick="demandeAide()">
+      J’ai besoin d’aide maintenant
+    </button>
+
+    <section class="aide">
+      <strong>Si la douleur est insupportable :</strong>
+      appelle les secours locaux, ou demande à une personne proche de rester avec toi.
+      Ne reste pas seul avec cette douleur.
+    </section>
+  </main>
+
+  <script>
+    const phrases = [
+      "Tu n’as pas besoin de tout porter aujourd’hui. Une petite respiration suffit pour commencer.",
+      "Le deuil n’a pas d’horaire. Prends le temps dont tu as besoin.",
+      "Tu as survécu à cette journée. C’est déjà quelque chose.",
+      "Tu peux appeler un proche simplement pour dire que tu as besoin d’être accompagné.",
+      "Être fatigué ne veut pas dire que tu es faible.",
+      "Une heure, une journée ou une minute à la fois."
+    ];
+
+    function nouvellePhrase() {
+      const phrase = document.getElementById("phrase");
+      phrase.textContent =
+        phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    async function respirer() {
+      const phrase = document.getElementById("phrase");
+
+      for (let i = 1; i <= 3; i++) {
+        phrase.textContent = "Inspire doucement pendant 4 secondes...";
+        await attendre(4000);
+
+        phrase.textContent = "Relâche lentement pendant 6 secondes...";
+        await attendre(6000);
+      }
+
+      phrase.textContent = "Tu peux recommencer aussi souvent que nécessaire.";
+    }
+
+    function attendre(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function demandeAide() {
+      alert(
+        "Si tu risques de te faire du mal, appelle immédiatement les urgences locales ou fais appel à une personne de confiance.\n\nTu n’es pas obligé de traverser ça seul."
+      );
+    }
+  </script>
+</body>
+</html>
